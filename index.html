@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WTA Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BACKGROUND CANVAS ============ -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="Logo WTA Math (2).png" alt="Logo MathLearn" class="brand-logo">
+      <div>WTA Math<small>Belajar Matematika Jadi Mudah</small></div>
+    </div>
+    <nav class="main-nav">
+      <a class="nav-link active" data-section="beranda">Home</a>
+      <a class="nav-link" data-section="tentang">About</a>
+      <a class="nav-link" data-section="materi">Materi</a>
+      <a class="nav-link" data-section="quiz">Quiz</a>
+      <a class="nav-link" data-section="kontak">Contact</a>
+    </nav>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari materi, quiz...">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="btn btn-primary">Masuk / Daftar</button>
+      <div class="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a class="nav-link active" data-section="beranda" onclick="closeMobileNav()">Home</a>
+    <a class="nav-link" data-section="tentang" onclick="closeMobileNav()">About</a>
+    <a class="nav-link" data-section="materi" onclick="closeMobileNav()">Materi</a>
+    <a class="nav-link" data-section="quiz" onclick="closeMobileNav()">Quiz</a>
+    <a class="nav-link" data-section="kontak" onclick="closeMobileNav()">Contact</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="beranda" data-reveal>
+  <div class="hero-content">
+    <h1>Belajar Matematika<br>Jadi <span>Menyenangkan!</span></h1>
+    <p>Temukan cara belajar matematika yang mudah dipahami, interaktif, dan menyenangkan bersama WTA Math.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="scrollToSection('materi')">
+        <img src="reading-book.png" alt="Book" class="icon-sm"> Mulai Belajar
+      </button>
+     <button class="btn btn-primary" onclick="scrollToSection('quiz')">
+        <img src="quiz.png" alt="Book" class="icon-sm"> Mulai Quiz
+      </button>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="Logo WTA Math (2).png" alt="WTA Math" id="heroImage">
+  </div>
+</section>
+
+<!-- ============ TENTANG ============ -->
+<section class="tentang-section" id="tentang" data-reveal>
+  <div class="tentang-card">
+    <div class="tentang-content">
+      <h2>About <span>WTA Math</span></h2>
+      <p>
+        <span class="highlight">WTA Math</span> adalah platform pembelajaran matematika interaktif yang dirancang untuk membuat belajar matematika menjadi <span class="highlight">mudah, menyenangkan, dan efektif</span> bagi semua tingkat pendidikan. 
+        Kami percaya bahwa matematika bukanlah hal yang sulit, melainkan membutuhkan pendekatan yang tepat dan latihan yang konsisten.
+      </p>
+      <p style="margin-top:12px;">
+        Dengan <span class="highlight">materi lengkap</span> dari SD hingga SMA/SMK, <span class="highlight">latihan interaktif</span>, dan <span class="highlight">quiz seru</span>, WTA Math hadir sebagai solusi belajar mandiri yang dapat diakses kapan saja dan di mana saja.
+      </p>
+    </div>
+    <div class="tentang-image"> 
+      <img src="about.png" alt="WTA Math Maskot" class="tentang-img-main">
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features" data-reveal>
+  <div class="feature-strip" id="featureStrip">
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--purple-bg)"><img src="open-book.png" alt="Materi" style="width:32px;height:32px;"></div>
+      <h4>Materi Lengkap</h4>
+      <p>Dari SD hingga SMA/SMK dengan pembahasan yang mudah dipahami.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--blue-bg)"><img src="classroom.png" alt="Latihan" style="width:32px;height:32px;"></div>
+      <h4>Latihan Interaktif</h4>
+      <p>Kerjakan latihan soal dan dapatkan pembahasan lengkap.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--green-bg)"><img src="quiz.png" alt="Quiz" style="width:32px;height:32px;"></div>
+      <h4>Quiz Seru</h4>
+      <p>Uji pemahamanmu dengan quiz menarik dan menantang.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--orange-bg)"><img src="games.png" alt="Game" style="width:32px;height:32px;"></div>
+      <h4>Mode Game</h4>
+      <p>Kerjakan quiz dengan sistem nyawa, skor, dan waktu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATERI ============ -->
+<section class="block" id="materi" data-reveal>
+  <div class="block-head">
+    <h2>Materi Pembelajaran</h2>
+  </div>
+  <div id="materiContainer"></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="block" id="quiz" data-reveal>
+  <div class="block-head">
+    <h2>Quiz Pilihan</h2>
+  </div>
+  <div class="quiz-layout">
+    <div class="quiz-cards" id="quiz-cards"></div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="block" data-reveal>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span><img src="murid.png" alt="Siswa" style="width:28px;height:28px;vertical-align:middle;"></span>
+      <div><div class="num">200+</div><div class="label">Siswa Aktif</div></div>
+    </div>
+    <div class="stat-item">
+      <span><img src="open-book.png" alt="Materi" style="width:28px;height:28px;vertical-align:middle;"></span>
+      <div><div class="num">50+</div><div class="label">Materi Pembelajaran</div></div>
+    </div>
+    <div class="stat-item">
+      <span><img src="games.png" alt="Soal" style="width:28px;height:28px;vertical-align:middle;"></span>
+      <div><div class="num">200+</div><div class="label">Soal Quiz</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="kontak" data-reveal>
+  <div class="footer-inner">
+    <div>
+      <div class="brand" style="margin-bottom:6px;">
+        <img src="Logo WTA Math (2).png" alt="Logo MathLearn" class="brand-logo" style="width:32px;height:32px;">
+        WTA Math
+      </div>
+      <p>Platform pembelajaran matematika interaktif untuk semua tingkat pendidikan.</p>
+    </div>
+    <div>
+      <h5>Menu</h5>
+      <ul>
+        <li onclick="scrollToSection('beranda')">Beranda</li>
+        <li onclick="scrollToSection('tentang')">Tentang</li>
+        <li onclick="scrollToSection('materi')">Materi</li>
+        <li onclick="scrollToSection('quiz')">Quiz</li>
+        <li onclick="scrollToSection('kontak')">Contact</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Bantuan</h5>
+      <ul>
+        <li>FAQ</li>
+        <li>Panduan Penggunaan</li>
+        <li>Kebijakan Privasi</li>
+        <li>Syarat &amp; Ketentuan</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Kontak</h5>
+      <ul>
+        <li><img src="email.png" alt="email" style="width:18px;height:18px;vertical-align:middle;margin-right:4px;"> attmathlearn@gmail.com</li>
+        <li><img src="telephone.png" alt="telepon" style="width:18px;height:18px;vertical-align:middle;margin-right:4px;"> 0812-3456-7890</li>
+        <li><img src="location.png" alt="lokasi" style="width:18px;height:18px;vertical-align:middle;margin-right:4px;"> Denpasar Utara, Bali</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Newsletter</h5>
+      <p>Dapatkan tips belajar dan update materi terbaru setiap minggu!</p>
+      <div class="newsletter-input">
+        <input placeholder="Masukkan email kamu">
+        <button>&#9658;</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 WTA Math. All rights reserved.</div>
+</footer>
+
+<!-- ============ MATERI MODAL ============ -->
+<div class="materi-overlay" id="materi-overlay">
+  <div class="materi-modal">
+    <div class="materi-modal-head">
+      <span id="materi-modal-icon" style="font-size:28px;"><img src="maths.png" alt="materi" style="width:28px;height:28px;"></span>
+      <h2 id="materi-modal-title">Materi</h2>
+      <button class="materi-modal-close" id="materi-modal-close">&#10005;</button>
+    </div>
+    <div class="materi-modal-body" id="materi-modal-body"></div>
+  </div>
+</div>
+
+<!-- ============ QUIZ GAME OVERLAY ============ -->
+<div class="quiz-overlay" id="quiz-overlay">
+  <div class="qg-wrap">
+    <div id="qg-game">
+      <div class="qg-topbar">
+        <div class="qg-level" id="qg-level">🎯 Level 1</div>
+        <div class="qg-hearts" id="qg-hearts"></div>
+        <div class="qg-score">⭐ <span id="qg-score">0</span></div>
+        <button class="qg-close" id="qg-close">&#10005;</button>
+      </div>
+      <div class="qg-timerbar-outer"><div class="qg-timerbar-inner" id="qg-timerbar"></div></div>
+      <div class="qg-qcounter" id="qg-qcounter">SOAL 1 / 10</div>
+      <div class="qg-question-card">
+        <h2 id="qg-question-text">-</h2>
+        <div class="qg-question-sub" id="qg-question-sub"></div>
+        <div class="qg-pause-screen" id="qg-pause-screen">
+          <div class="qg-pause-card">
+            <h3>⏸️ Dijeda</h3>
+            <button class="btn btn-primary" style="width:100%;" id="qg-resume">Lanjutkan</button>
+            <button class="btn btn-outline" style="width:100%;" id="qg-quit">Keluar</button>
+          </div>
+        </div>
+      </div>
+      <div class="qg-options" id="qg-options"></div>
+      <div class="qg-progress-wrap">
+        <div class="qg-progress-label"><span>Progress</span><span id="qg-progress-pct">0%</span></div>
+        <div class="qg-progress-outer"><div class="qg-progress-inner" id="qg-progress-inner" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div id="qg-end" class="qg-end" style="display:none;">
+      <div class="emoji" id="qg-end-emoji">🎉</div>
+      <h2 id="qg-end-title">Quiz Selesai!</h2>
+      <p id="qg-end-desc">Kerja bagus! Terus asah kemampuan matematikamu.</p>
+      <div class="qg-end-stats">
+        <div class="qg-end-stat"><div class="n" id="qg-end-score">0</div><div class="l">SKOR</div></div>
+        <div class="qg-end-stat"><div class="n" id="qg-end-correct">0/0</div><div class="l">BENAR</div></div>
+        <div class="qg-end-stat"><div class="n" id="qg-end-xp">+0</div><div class="l">XP</div></div>
+      </div>
+      <div class="qg-end-actions">
+        <button class="btn btn-outline" id="qg-end-home">🏠 Kembali</button>
+        <button class="btn btn-primary" id="qg-end-retry">🔄 Main Lagi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="welcomePopup">
+    <div class="welcome-overlay">
+        <div class="welcome-card">
+            <button class="welcome-close" onclick="closeWelcomePopup()">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="welcome-header">
+                <h2 class="welcome-title">
+                    Selamat Datang di <span>WTA Math</span>
+                </h2>
+            </div>
+            
+            <p class="welcome-subtitle">
+                Platform belajar matematika interaktif dengan materi lengkap dan quiz seru untuk semua tingkat pendidikan.
+            </p>
+            
+            <div class="welcome-features">
+                <div class="welcome-feature">
+                    <div class="welcome-feature-icon">📚</div>
+                    <div class="welcome-feature-text">
+                        <strong>Materi Lengkap</strong>
+                        <span>SD, SMP, SMA, dan SMK</span>
+                    </div>
+                </div>
+                <div class="welcome-feature">
+                    <div class="welcome-feature-icon">🎯</div>
+                    <div class="welcome-feature-text">
+                        <strong>Quiz Interaktif</strong>
+                        <span>Soal + pembahasan lengkap</span>
+                    </div>
+                </div>
+                <div class="welcome-feature">
+                    <div class="welcome-feature-icon">🔍</div>
+                    <div class="welcome-feature-text">
+                        <strong>Cari Materi</strong>
+                        <span>Temukan topik dengan cepat</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="welcome-divider"></div>
+            
+            <div class="welcome-creator">
+                <p>Terimakasi sudah mengunjungi platform kami untuk mempelajari matematika, kami harap, platform kami berguna untuk masa depan anak anak, salam hangat dari kami <strong>WTA Math Team</strong></p>
+            </div>
+            
+            <div class="welcome-buttons">
+                <button class="welcome-btn-primary" onclick="closeWelcomePopup()">
+                    Mulai Belajar
+                </button>
+                <button class="welcome-btn-skip" onclick="closeWelcomePopup()">
+                    Lewati
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
